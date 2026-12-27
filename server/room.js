@@ -23,6 +23,7 @@ export class Room {
     this.players = new Map();
     this.nades = [];
     this.botId = 100000;
+    this.botLevel = o.level;
     this.wantBots = Math.min(8, Math.max(0, Math.floor(num(o.bots))));
     this.reset();
     for (let i = 0; i < this.wantBots; i++) this.addBot(i);
