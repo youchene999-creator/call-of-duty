@@ -58,7 +58,7 @@ export function init() {
   options('mode', MODES, m => m);
   $('host').onclick = () => send({
     t: 'host', profile: loadout(),
-    options: { name: profile.name, map: $('map').value, mode: $('mode').value, minutes: +$('minutes').value, bots: +$('bots').value },
+    options: { name: profile.name, map: $('map').value, mode: $('mode').value, minutes: +$('minutes').value, bots: +$('bots').value, level: botLevel.value },
   });
   fetch('/info').then(r => r.json()).then(i => {
     if (location.protocol === 'https:') $('addr').textContent = 'يدخل الأصدقاء من: ' + location.origin;
@@ -77,3 +77,10 @@ export function showRooms(rooms) {
     return row;
   }));
 }
+
+// قائمة صعوبة البوتات
+const botLevel = document.createElement('select');
+for (const [value, text] of [['easy', 'سهل'], ['medium', 'متوسط'], ['hard', 'صعب'], ['expert', 'خبير']]) botLevel.add(new Option(text, value, false, value === 'medium'));
+const botLabel = document.createElement('label');
+botLabel.append('صعوبة البوتات ', botLevel);
+document.getElementById('bots').closest('label').after(botLabel);
