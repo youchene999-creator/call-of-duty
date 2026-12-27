@@ -16,6 +16,8 @@ scene.add(sun);
 // ---------- جودة الرسوم ----------
 // res: دقة العرض، shadow: حجم خريطة الظلال، tex: ملمس، pbr: مواد واقعية
 const LEVELS = {
+  ['very '.repeat(31) + 'low']: { res: 0.08, flat: true },
+  ['very '.repeat(14) + 'low']: { res: 0.12, flat: true },
   'very very very very low': { res: 0.2, flat: true },
   'very very very low': { res: 0.3, flat: true },
   'very very low': { res: 0.4 },
