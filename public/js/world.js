@@ -112,16 +112,29 @@ export function loadMap(id) {
 }
 
 const effects = [];
-function effect(obj, life, grow = 0) {
+function effect(obj, life, grow = 0, vel = null) {
   scene.add(obj);
-  effects.push({ obj, life, grow });
+  effects.push({ obj, life, grow, vel });
 }
 export function tracer(from, to) {
-  const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...from), new THREE.Vector3(...to)]);
-  effect(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: '#ffd27a' })), 0.06);
-  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.05), new THREE.MeshBasicMaterial({ color: '#ffdd99' }));
-  spark.position.set(...to);
-  effect(spark, 0.12);
+  const start = new THREE.Vector3(...from), end = new THREE.Vector3(...to);
+  const way = end.clone().sub(start), dist = way.length();
+  const dir = way.normalize();
+  // الرصاصة: أسطوانة مضيئة تطير من السلاح إلى الهدف
+  const bullet = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.7, 6), new THREE.MeshBasicMaterial({ color: '#ffe066', fog: false }));
+  bullet.position.copy(start);
+  bullet.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  const life = Math.max(0.08, Math.min(0.35, dist / 90));
+  effect(bullet, life, 0, dir.clone().multiplyScalar(dist / life));
+  // أثر الرصاصة
+  effect(new THREE.Line(new THREE.BufferGeometry().setFromPoints([start, end]), new THREE.LineBasicMaterial({ color: '#ffb347' })), 0.12);
+  // وميض الفوهة والشرارة عند الإصابة
+  const flash = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), new THREE.MeshBasicMaterial({ color: '#fff3b0' }));
+  flash.position.copy(start);
+  effect(flash, 0.06);
+  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffaa33' }));
+  spark.position.copy(end);
+  effect(spark, 0.2);
 }
 export function explosion(p) {
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 8), new THREE.MeshBasicMaterial({ color: '#ff8a1f', transparent: true, opacity: 0.8 }));
@@ -132,6 +145,7 @@ export function stepEffects(dt) {
   for (let i = effects.length - 1; i >= 0; i--) {
     const e = effects[i];
     e.life -= dt;
+    if (e.vel) e.obj.position.addScaledVector(e.vel, dt);
     if (e.grow) e.obj.scale.addScalar(e.grow * dt);
     if (e.life <= 0) {
       scene.remove(e.obj);
