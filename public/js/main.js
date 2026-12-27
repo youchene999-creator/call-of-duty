@@ -23,7 +23,7 @@ camera.rotation.set(-0.5, 0, 0);
 function capture() {
   audio.unlock();
   if (touch.isTouch) { locked = true; showMenu(false); return; }
-  $('game').requestPointerLock()?.catch?.(() => { $('msg').textContent = 'انقر مرة أخرى لالتقاط الفأرة'; });
+  $('game').requestPointerLock()?.catch?.(() => { $('msg').textContent = 'كليكي مرة أخرى باش تشد السوري'; });
 }
 function showMenu(open) {
   $('menu').hidden = !open;
@@ -88,7 +88,7 @@ function quit() {
 }
 
 net.on('open', () => { $('msg').textContent = ''; });
-net.on('close', () => { if (game.playing) quit(); $('msg').textContent = 'انقطع الاتصال، جارٍ إعادة المحاولة…'; });
+net.on('close', () => { if (game.playing) quit(); $('msg').textContent = 'تقطعت الكونيكسيون، راهو يعاود…'; });
 net.on('rooms', m => menu.showRooms(m.rooms));
 net.on('error', m => { $('msg').textContent = m.text; });
 net.on('joined', m => {
@@ -170,15 +170,15 @@ net.on('kill', m => {
   }
   if (m.victim === game.id) {
     me.alive = false; profile.deaths++; save();
-    $('banner').textContent = m.killer === game.id ? 'قتلت نفسك' : `قتلك ${a?.name}`;
+    $('banner').textContent = m.killer === game.id ? 'قتلت روحك' : `قتلك ${a?.name}`;
   }
 });
 net.on('over', m => {
   const mine = game.roster.get(game.id);
   const won = game.mode === 'tdm' ? m.winnerTeam === mine?.team : m.winnerId === game.id;
   if (won) { profile.xp += 300; save(); }
-  const title = m.winnerTeam === -1 ? 'تعادل' : won ? 'انتصار!' : 'هزيمة';
-  $('banner').textContent = `${title}\nمباراة جديدة بعد 10 ثوانٍ`;
+  const title = m.winnerTeam === -1 ? 'تعادل' : won ? 'ربحتو!' : 'خسرتو';
+  $('banner').textContent = `${title}\nبارتية جديدة من بعد 10 ثواني`;
   me.alive = false;
   hud.board(game, true);
 });

@@ -61,16 +61,16 @@ export function init() {
     options: { name: profile.name, map: $('map').value, mode: $('mode').value, minutes: +$('minutes').value, bots: +$('bots').value, level: botLevel.value },
   });
   fetch('/info').then(r => r.json()).then(i => {
-    if (location.protocol === 'https:') $('addr').textContent = 'يدخل الأصدقاء من: ' + location.origin;
-    else if (i.addresses.length) $('addr').textContent = 'يدخل الأصدقاء من: ' + i.addresses.join('  |  ');
+    if (location.protocol === 'https:') $('addr').textContent = 'صحابك يدخلو من: ' + location.origin;
+    else if (i.addresses.length) $('addr').textContent = 'صحابك يدخلو من: ' + i.addresses.join('  |  ');
   });
   refresh();
 }
 
 export function showRooms(rooms) {
-  if (!rooms.length) return $('rooms').replaceChildren(el('p', 'لا توجد غرف بعد.'));
+  if (!rooms.length) return $('rooms').replaceChildren(el('p', 'مازال ما كاين حتى غرفة.'));
   $('rooms').replaceChildren(...rooms.map(r => {
-    const row = el('div'), join = el('button', 'انضم');
+    const row = el('div'), join = el('button', 'ادخل');
     row.className = 'room';
     join.onclick = () => send({ t: 'join', room: r.id, profile: loadout() });
     row.append(el('span', `${r.name} · ${MAPS[r.map].name} · ${MODES[r.mode]} · ${r.players}/${r.max}`), join);
@@ -80,7 +80,7 @@ export function showRooms(rooms) {
 
 // قائمة صعوبة البوتات
 const botLevel = document.createElement('select');
-for (const [value, text] of [['easy', 'سهل'], ['medium', 'متوسط'], ['hard', 'صعب'], ['expert', 'خبير']]) botLevel.add(new Option(text, value, false, value === 'medium'));
+for (const [value, text] of [['easy', 'ساهل'], ['medium', 'عادي'], ['hard', 'واعر'], ['expert', 'واعر بزاف']]) botLevel.add(new Option(text, value, false, value === 'medium'));
 const botLabel = document.createElement('label');
-botLabel.append('صعوبة البوتات ', botLevel);
+botLabel.append('قوة البوتات ', botLevel);
 document.getElementById('bots').closest('label').after(botLabel);

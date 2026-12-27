@@ -67,12 +67,12 @@ function button(label, right, bottom, down, up) {
   root.append(b);
   return b;
 }
-const fire = button('نار', 24, 100, () => { mouse.down = true; }, () => { mouse.down = false; });
+const fire = button('تيري', 24, 100, () => { mouse.down = true; }, () => { mouse.down = false; });
 fire.style.width = fire.style.height = '76px';
-button('تصويب', 112, 130, () => { mouse.right = !mouse.right; });
-button('قفز', 112, 60, () => { keys.Space = true; }, () => { keys.Space = false; });
-button('انحناء', 180, 60, () => { keys.KeyC = !keys.KeyC; });
-button('تلقيم', 24, 190, () => player.reload());
+button('نيشي', 112, 130, () => { mouse.right = !mouse.right; });
+button('نقز', 112, 60, () => { keys.Space = true; }, () => { keys.Space = false; });
+button('اهبط', 180, 60, () => { keys.KeyC = !keys.KeyC; });
+button('عمر', 24, 190, () => player.reload());
 button('قنبلة', 92, 200, () => player.throwNade());
 button('سلاح', 160, 200, () => player.switchTo(me.weapon === 'pistol' ? me.primary : 'pistol'));
 const menuBtn = button('☰', 12, 0, () => root.dispatchEvent(new Event('openmenu')));
