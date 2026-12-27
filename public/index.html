@@ -16,32 +16,32 @@
     <p id="stats"></p>
     <div class="grid">
       <label>الاسم <input id="name" maxlength="16"></label>
-      <label>السلاح الأساسي <select id="primary"></select></label>
-      <label>زي الشخصية <select id="skin"></select></label>
-      <label>تمويه السلاح <select id="camo"></select></label>
-      <label>حساسية الفأرة <input id="sens" type="range" min="0.3" max="3" step="0.1"></label>
+      <label>السلاح تاعك <select id="primary"></select></label>
+      <label>لبسة الجندي <select id="skin"></select></label>
+      <label>لون السلاح <select id="camo"></select></label>
+      <label>خفة السوري <input id="sens" type="range" min="0.3" max="3" step="0.1"></label>
     </div>
     <canvas id="preview" width="420" height="200"></canvas>
 
     <div id="lobby">
-      <h2>إنشاء غرفة</h2>
+      <h2>اصنع غرفة</h2>
       <div class="grid">
         <label>الخريطة <select id="map"></select></label>
         <label>النمط <select id="mode"></select></label>
-        <label>المدة (دقائق) <input id="minutes" type="number" min="1" max="20" value="8"></label>
-        <label>عدد البوتات <input id="bots" type="number" min="0" max="8" value="3"></label>
+        <label>شحال من دقيقة <input id="minutes" type="number" min="1" max="20" value="8"></label>
+        <label>شحال من بوت <input id="bots" type="number" min="0" max="8" value="3"></label>
       </div>
-      <button id="host">استضف وابدأ</button>
-      <h2>الغرف على هذا الخادم</h2>
+      <button id="host">صاوب غرفة وابدا</button>
+      <h2>الغرف اللي كاينين</h2>
       <div id="rooms"></div>
       <p id="addr"></p>
     </div>
     <div id="paused" hidden>
-      <button id="resume">تابع اللعب</button>
-      <button id="leave">غادر الغرفة</button>
+      <button id="resume">كمل اللعب</button>
+      <button id="leave">اخرج من الغرفة</button>
     </div>
-    <p id="msg">جارٍ الاتصال…</p>
-    <p class="help">WASD حركة · Shift عدْو · C انحناء · Space قفز · الزر الأيمن تصويب · R تلقيم · 1/2 تبديل السلاح · G قنبلة · Tab النتائج · Esc القائمة</p>
+    <p id="msg">راهو يتكونيكتا…</p>
+    <p class="help">WASD تمشي · Shift تجري · C تهبط · Space تنقز · الزر اليمين تنيشي · R تعمر · 1/2 تبدل السلاح · G قنبلة · Tab النتيجة · Esc القائمة</p>
   </div>
 </div>
 
