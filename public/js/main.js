@@ -8,6 +8,7 @@ import * as hud from './hud.js';
 import * as menu from './menu.js';
 import * as audio from './audio.js';
 import * as player from './player.js';
+import * as touch from './touch.js';
 import { profile, save } from './profile.js';
 
 const { $ } = hud;
@@ -21,12 +22,14 @@ camera.rotation.set(-0.5, 0, 0);
 // ---------- الإدخال ----------
 function capture() {
   audio.unlock();
+  if (touch.isTouch) { locked = true; showMenu(false); return; }
   $('game').requestPointerLock()?.catch?.(() => { $('msg').textContent = 'انقر مرة أخرى لالتقاط الفأرة'; });
 }
 function showMenu(open) {
   $('menu').hidden = !open;
   $('lobby').hidden = game.playing;
   $('paused').hidden = !game.playing;
+  touch.show(game.playing && !open);
 }
 document.addEventListener('pointerlockchange', () => {
   locked = document.pointerLockElement === $('game');
@@ -36,7 +39,7 @@ document.addEventListener('pointerlockchange', () => {
 });
 addEventListener('mousemove', e => { if (locked && me.alive) player.look(e.movementX, e.movementY); });
 addEventListener('mousedown', e => {
-  if (!locked) return;
+  if (!locked || touch.isTouch) return;
   if (e.button === 0) player.mouse.down = true;
   if (e.button === 2) player.mouse.right = true;
 });
@@ -60,6 +63,7 @@ addEventListener('keyup', e => {
   player.keys[e.code] = false;
   if (e.code === 'Tab' && game.playing) hud.board(game, false);
 });
+touch.onMenu(() => { locked = false; showMenu(true); });
 $('resume').onclick = capture;
 $('game').onclick = () => { if (game.playing) capture(); };
 $('leave').onclick = () => { net.send({ t: 'leave' }); quit(); };
@@ -72,6 +76,7 @@ function removeOther(id) {
 }
 function quit() {
   game.playing = false; me.alive = false;
+  locked = false;
   for (const id of [...game.others.keys()]) removeOther(id);
   for (const m of nadeMeshes) scene.remove(m);
   nadeMeshes = [];
