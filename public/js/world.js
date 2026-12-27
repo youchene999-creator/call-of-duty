@@ -16,6 +16,9 @@ scene.add(sun);
 // ---------- جودة الرسوم ----------
 // res: دقة العرض، shadow: حجم خريطة الظلال، tex: ملمس، pbr: مواد واقعية
 const LEVELS = {
+  'very very very very low': { res: 0.2, flat: true },
+  'very very very low': { res: 0.3, flat: true },
+  'very very low': { res: 0.4 },
   'very low': { res: 0.5 },
   'low': { res: 0.75, edges: true },
   'medium': { res: 1, edges: true, tex: 64 },
@@ -50,6 +53,7 @@ function noise(size, rx, ry) {
 function material(color, rx, ry) {
   const q = LEVELS[quality];
   const opts = { color, map: q.tex ? noise(q.tex, rx, ry) : null };
+  if (q.flat) return new THREE.MeshBasicMaterial(opts);
   return q.pbr ? new THREE.MeshStandardMaterial({ ...opts, roughness: 0.8, metalness: 0.1 }) : new THREE.MeshLambertMaterial(opts);
 }
 
@@ -121,20 +125,20 @@ export function tracer(from, to) {
   const way = end.clone().sub(start), dist = way.length();
   const dir = way.normalize();
   // الرصاصة: أسطوانة مضيئة تطير من السلاح إلى الهدف
-  const bullet = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.7, 6), new THREE.MeshBasicMaterial({ color: '#ffe066', fog: false }));
+  const bullet = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.6, 6), new THREE.MeshBasicMaterial({ color: '#ffe066', fog: false }));
   bullet.position.copy(start);
   bullet.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
-  const life = Math.max(0.08, Math.min(0.35, dist / 90));
+  const life = Math.max(0.15, Math.min(0.6, dist / 55));
   effect(bullet, life, 0, dir.clone().multiplyScalar(dist / life));
   // أثر الرصاصة
-  effect(new THREE.Line(new THREE.BufferGeometry().setFromPoints([start, end]), new THREE.LineBasicMaterial({ color: '#ffb347' })), 0.12);
+  effect(new THREE.Line(new THREE.BufferGeometry().setFromPoints([start, end]), new THREE.LineBasicMaterial({ color: '#ffb347' })), 0.25);
   // وميض الفوهة والشرارة عند الإصابة
-  const flash = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), new THREE.MeshBasicMaterial({ color: '#fff3b0' }));
+  const flash = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshBasicMaterial({ color: '#fff3b0' }));
   flash.position.copy(start);
-  effect(flash, 0.06);
-  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffaa33' }));
+  effect(flash, 0.1);
+  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshBasicMaterial({ color: '#ff7a1a' }));
   spark.position.copy(end);
-  effect(spark, 0.2);
+  effect(spark, 0.35);
 }
 export function explosion(p) {
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 8), new THREE.MeshBasicMaterial({ color: '#ff8a1f', transparent: true, opacity: 0.8 }));
