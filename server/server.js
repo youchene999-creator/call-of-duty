@@ -66,7 +66,7 @@ wss.on('connection', ws => {
         broadcastRooms();
       } else if (m.t === 'join' && !ws.room) {
         const room = rooms.get(m.room);
-        if (!room || room.humans() >= room.max) return ws.send(JSON.stringify({ t: 'error', text: 'الغرفة غير متاحة' }));
+        if (!room || room.humans() >= room.max) return ws.send(JSON.stringify({ t: 'error', text: 'هاد الغرفة ما راهيش متوفرة' }));
         room.add(ws, m.profile || {});
         broadcastRooms();
       } else if (m.t === 'leave') { leave(ws); broadcastRooms(); }
