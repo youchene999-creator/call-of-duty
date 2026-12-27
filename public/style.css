@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; background: #0b0e13; color: #eef; font-family: system-ui, 'Segoe UI', Tahoma, sans-serif; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; }
+[hidden] { display: none !important; }
+#menu { position: fixed; inset: 0; overflow: auto; display: flex; background: #0b0e13d9; z-index: 5; }
+.panel { margin: auto; width: min(560px, 94vw); padding: 20px; }
+h1 { margin: 0; color: #f59e0b; font-size: 2.2rem; }
+h2 { font-size: 1.05rem; margin: 18px 0 8px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+label { display: flex; flex-direction: column; gap: 3px; font-size: .85rem; color: #aab; }
+input, select, button { font: inherit; padding: 7px 10px; border-radius: 6px; border: 1px solid #334; background: #161b24; color: #eef; }
+button { cursor: pointer; background: #f59e0b; color: #111; border: 0; font-weight: 700; margin-top: 8px; }
+#preview { display: block; width: 100%; margin-top: 10px; background: #141922; border-radius: 8px; }
+.room { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; background: #161b24; border-radius: 6px; margin-bottom: 6px; }
+.room button { margin: 0; }
+#msg { color: #fbbf24; min-height: 1.2em; }
+.help, #addr { font-size: .8rem; color: #889; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 3px #000; }
+#cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%);
+  background: linear-gradient(#fff, #fff) center/2px 100% no-repeat, linear-gradient(#fff, #fff) center/100% 2px no-repeat; opacity: .8; }
+#hit { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 30px; opacity: 0; }
+#scope { position: absolute; inset: 0; display: none; background: radial-gradient(circle, transparent 0 34vh, #000 34.4vh); }
+#scope::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#000, #000) center/1px 68vh no-repeat, linear-gradient(#000, #000) center/68vh 1px no-repeat; }
+#hurt { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 120px 40px #c00; }
+#top { position: absolute; top: 10px; width: 100%; display: flex; justify-content: center; gap: 24px; font-size: 1.3rem; }
+#radar { position: absolute; top: 10px; left: 10px; border-radius: 50%; background: #0009; }
+#feed { position: absolute; top: 10px; right: 10px; text-align: right; font-size: .95rem; }
+#feed div { background: #0008; padding: 3px 10px; margin-bottom: 4px; border-radius: 4px; }
+#health { position: absolute; bottom: 20px; right: 20px; width: 220px; height: 22px; background: #0008; }
+#hpbar { height: 100%; background: #22c55e; }
+#health span { position: absolute; inset: 0; text-align: center; font-weight: 700; }
+#ammo { position: absolute; bottom: 20px; left: 20px; font-size: 1.5rem; font-weight: 700; }
+#banner { position: absolute; top: 28%; width: 100%; text-align: center; font-size: 1.8rem; font-weight: 800; white-space: pre-line; }
+#board { position: absolute; top: 18%; left: 50%; transform: translateX(-50%); width: min(520px, 92vw); background: #000c; border-radius: 10px; padding: 14px; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 4px 8px; text-align: right; }
