@@ -24,6 +24,12 @@ const server = http.createServer(async (req, res) => {
       res.writeHead(200, { 'content-type': 'application/json' });
       return res.end(JSON.stringify({ addresses: addresses() }));
     }
+    if (url === '/players') {
+      const q = (new URL(req.url, 'http://x').searchParams.get('q') || '').toLowerCase();
+      const list = [...wss.clients].filter(w => w.room && w.nick?.toLowerCase().includes(q)).slice(0, 20).map(w => ({ name: w.nick, room: w.room.id }));
+      res.writeHead(200, { 'content-type': 'application/json' });
+      return res.end(JSON.stringify(list));
+    }
     const base = path.join(root, url.startsWith('/shared/') ? '' : 'public');
     const file = path.join(base, url);
     if (!file.startsWith(path.join(root, 'public') + path.sep) && !file.startsWith(path.join(root, 'shared') + path.sep)) throw 0;
@@ -59,6 +65,8 @@ wss.on('connection', ws => {
     try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     try {
+      const nick = m.t === 'loadout' ? m.name : m.profile?.name;
+      if (typeof nick === 'string') ws.nick = nick.slice(0, 16);
       if (m.t === 'host' && !ws.room) {
         const room = new Room(nextRoom++, m.options || {});
         rooms.set(room.id, room);
