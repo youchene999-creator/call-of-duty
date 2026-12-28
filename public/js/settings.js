@@ -51,12 +51,13 @@ const words = [
   ['قتلت روحك','Vous vous êtes éliminé','You killed yourself'],['قتلك','Tué par','Killed by'],['رأس','tête','headshot'],['سلسلة','Série de','Streak of'],['تعادل','Égalité','Draw'],['ربحتو!','Victoire !','Victory!'],['خسرتو','Défaite','Defeat'],['بارتية جديدة من بعد 10 ثواني','Nouvelle partie dans 10 s','New match in 10 s'],
   ['أزرق','Bleu','Blue'],['أحمر','Rouge','Red'],['الهدف','objectif','goal'],['المتصدر','Meneur','Leader'],['أنت','Vous','You'],['اللاعب','Joueur','Player'],['قنبلة','Grenade','Grenade'],
   ['تيري','Tirer','Fire'],['نيشي','Viser','Aim'],['نقز','Saut','Jump'],['اهبط','Bas','Duck'],['عمر','Recharger','Reload'],['سلاح','Arme','Gun'],['جندي','Soldat','Soldier'],
+  ['صقر','Faucon','Falcon'],['ذئب','Loup','Wolf'],['فهد','Guépard','Cheetah'],['نمر','Tigre','Tiger'],['أسد','Lion','Lion'],['عقاب','Aigle','Eagle'],['ثعلب','Renard','Fox'],['دب','Ours','Bear'],['بوت','Bot','Bot'],['غرفة','Salle','Room'],
 ];
 const langs = [['0', 'الدارجة'], ['1', 'Français'], ['2', 'English']];
 let lang = +read('lang', '0');
 const index = new Map(words.map(w => [w[0], w]));
 // الأطول أولاً باش ما تتقطعش الجمل
-const pattern = new RegExp([...index.keys()].sort((x, y) => y.length - x.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+const pattern = new RegExp([...index.keys()].sort((x, y) => y.length - x.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|').replace(/^/, '(?<![\\u0621-\\u0652])(?:') + ')(?![\\u0621-\\u0652])', 'g');
 function fix(n) {
   if (n.nodeValue !== n.out) n.src = n.nodeValue;
   const out = lang ? n.src.replace(pattern, k => index.get(k)[lang]) : n.src;
