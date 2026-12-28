@@ -15,6 +15,12 @@ export const SKINS = {
   night:  { name: 'الليل',   body: '#1f2937', legs: '#111827', level: 4 },
   gold:   { name: 'النخبة',  body: '#d4a017', legs: '#1c1c1c', level: 8 },
 };
+Object.assign(SKINS, {
+  snow:  { name: 'الثلج',   body: '#e5e7eb', legs: '#9ca3af', level: 1 },
+  red:   { name: 'الكوموندو', body: '#9f1239', legs: '#27272a', level: 1 },
+  navy:  { name: 'البحرية',  body: '#1e3a8a', legs: '#172554', level: 1 },
+  cyber: { name: 'السايبر',  body: '#06b6d4', legs: '#581c87', level: 3 },
+});
 export const CAMOS = {
   black:  { name: 'أسود',     colors: ['#222222', '#2e2e2e'], level: 1 },
   woods:  { name: 'تمويه غابي', colors: ['#3b5229', '#6b5a32', '#20301a'], level: 1 },
