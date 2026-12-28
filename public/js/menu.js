@@ -23,6 +23,7 @@ export function refresh() {
   options('camo', CAMOS, s => s.name);
   for (const id of ['name', 'primary', 'skin', 'camo', 'sens']) $(id).value = profile[id];
   $('stats').textContent = `المستوى ${level()} · XP ${profile.xp} · قتل ${profile.kills} · موت ${profile.deaths}`;
+  showCard();
   preview();
 }
 
@@ -47,7 +48,7 @@ export function spin(t) {
 export const loadout = () => ({ name: profile.name, primary: profile.primary, skin: profile.skin, camo: profile.camo });
 
 export function init() {
-  for (const id of ['name', 'primary', 'skin', 'camo', 'sens']) {
+  for (const id of ['primary', 'skin', 'camo', 'sens']) {
     $(id).onchange = () => {
       profile[id] = id === 'sens' ? Number($(id).value) : $(id).value;
       save(); preview();
@@ -84,3 +85,48 @@ for (const [value, text] of [['easy', 'ساهل'], ['medium', 'عادي'], ['har
 const botLabel = document.createElement('label');
 botLabel.append('قوة البوتات ', botLevel);
 document.getElementById('bots').closest('label').after(botLabel);
+
+// بطاقة البروفيل، تبديل السمية، والبحث على اللاعبين
+profile.cards ??= 3;
+const card = el('div'), info = el('p'), rename = el('button'), search = el('input'), found = el('div');
+card.className = 'card';
+search.placeholder = 'حوّس على لاعب بالسمية';
+card.append(el('h2', 'البروفيل تاعي'), info, rename, el('h2', 'اللاعبين أونلاين'), search, found);
+$('preview').after(card);
+$('name').readOnly = true;
+
+function showCard() {
+  info.textContent = `${profile.name} · مستوى ${level()} · قتل ${profile.kills} · موت ${profile.deaths} · النسبة ${(profile.kills / Math.max(1, profile.deaths)).toFixed(2)}`;
+  rename.textContent = `بدل السمية (عندك ${profile.cards} بطاقة)`;
+}
+rename.onclick = () => {
+  if ($('name').readOnly) {
+    if (profile.cards < 1) return void (rename.textContent = 'ما بقاتلكش بطاقات');
+    $('name').readOnly = false;
+    $('name').focus();
+    rename.textContent = 'أكد السمية الجديدة';
+    return;
+  }
+  const name = $('name').value.trim().slice(0, 16);
+  if (name && name !== profile.name) { profile.name = name; profile.cards--; save(); send({ t: 'loadout', ...loadout() }); }
+  $('name').value = profile.name;
+  $('name').readOnly = true;
+  showCard();
+};
+
+async function findPlayers() {
+  if ($('menu').hidden) return;
+  try {
+    const list = await (await fetch('/players?q=' + encodeURIComponent(search.value.trim()))).json();
+    found.replaceChildren(...list.map(p => {
+      const row = el('div'), join = el('button', 'الحقو');
+      row.className = 'room';
+      join.onclick = () => send({ t: 'join', room: p.room, profile: loadout() });
+      row.append(el('span', p.name), join);
+      return row;
+    }));
+    if (!list.length) found.replaceChildren(el('p', 'ما كاين حتى لاعب في الغرف.'));
+  } catch {}
+}
+search.oninput = findPlayers;
+setInterval(findPlayers, 4000);
