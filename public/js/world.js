@@ -28,6 +28,7 @@ const LEVELS = {
   'very high': { res: 1.5, tex: 256, shadow: 2048, fog: true },
   'ultra': { res: 2, tex: 512, shadow: 2048, fog: true, pbr: true },
   'very ultra': { res: 2, tex: 1024, shadow: 4096, fog: true, pbr: true },
+  ['very '.repeat(10) + 'ultra']: { res: 2.5, sharp: true, tex: 2048, shadow: 8192, edges: true, fog: true, pbr: true },
 };
 let quality = matchMedia('(pointer: coarse)').matches ? 'low' : 'high';
 try { const q = localStorage.getItem('gfx'); if (LEVELS[q]) quality = q; } catch {}
@@ -60,7 +61,8 @@ function material(color, rx, ry) {
 }
 
 function resize() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio * Math.min(1, LEVELS[quality].res), LEVELS[quality].res));
+  if (LEVELS[quality].sharp) renderer.setPixelRatio(LEVELS[quality].res);
+  else renderer.setPixelRatio(Math.min(devicePixelRatio * Math.min(1, LEVELS[quality].res), LEVELS[quality].res));
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
@@ -73,7 +75,7 @@ function applyShadows() {
   scene.traverse(o => { if (o.isMesh && !o.material.transparent) o.castShadow = o.receiveShadow = on; });
 }
 function applyLight() {
-  const size = LEVELS[quality].shadow;
+  const size = Math.min(LEVELS[quality].shadow || 0, renderer.capabilities.maxTextureSize);
   renderer.shadowMap.enabled = !!size;
   sun.castShadow = !!size;
   if (size) {
