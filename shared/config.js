@@ -35,3 +35,23 @@ export const TEAM_COLORS = ['#3b82f6', '#ef4444'];
 export const PLAYER = { radius: 0.35, height: 1.8, crouch: 1.2, walk: 5, sprint: 8, crouchSpeed: 2.6, jump: 7, gravity: 20 };
 export const RESPAWN = 3, MAX_PLAYERS = 12;
 export const levelOf = xp => 1 + Math.floor(Math.sqrt((xp || 0) / 100));
+
+// لبسات وألوان جديدة
+Object.assign(SKINS, {
+  gold: { name: 'الذهبي', body: '#d4a017', legs: '#7c5e10', level: 5 },
+  ninja: { name: 'النينجا', body: '#111827', legs: '#030712', level: 1 },
+  police: { name: 'الشرطة', body: '#1d4ed8', legs: '#0f172a', level: 1 },
+  alger: { name: 'الخضرا', body: '#ffffff', legs: '#15803d', level: 1 },
+  lava: { name: 'البركان', body: '#ea580c', legs: '#1c1917', level: 2 },
+  pink: { name: 'الوردي', body: '#ec4899', legs: '#500724', level: 1 },
+  ghost: { name: 'الشبح', body: '#94a3b8', legs: '#334155', level: 3 },
+  royal: { name: 'الملكي', body: '#7c3aed', legs: '#2e1065', level: 4 },
+});
+Object.assign(CAMOS, {
+  red: { name: 'أحمر ناري', colors: ['#7f1d1d', '#ef4444', '#111111'], level: 1 },
+  ocean: { name: 'البحر', colors: ['#0c4a6e', '#0ea5e9', '#e0f2fe'], level: 1 },
+  toxic: { name: 'السام', colors: ['#14532d', '#84cc16', '#111111'], level: 2 },
+  sunset: { name: 'الغروب', colors: ['#7c2d12', '#f97316', '#facc15'], level: 2 },
+  galaxy: { name: 'المجرة', colors: ['#1e1b4b', '#a855f7', '#38bdf8'], level: 3 },
+  white: { name: 'أبيض', colors: ['#e5e7eb', '#9ca3af', '#ffffff'], level: 1 },
+});
