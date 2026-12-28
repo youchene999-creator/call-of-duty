@@ -123,11 +123,18 @@ net.on('spawn', m => {
   $('banner').textContent = '';
   hud.board(game, false);
 });
+let deadSnaps = 0;
 net.on('snap', m => {
   game.left = m.left; game.score = m.score;
   if (me.alive) me.nades = m.g;
   for (const [id, x, y, z, yaw, pitch, crouch, hp, alive, weapon] of m.players) {
-    if (id === game.id) { me.hp = hp; continue; }
+    if (id === game.id) {
+      me.hp = hp;
+      // احتياط: رسالة الرجوع ضاعت
+      deadSnaps = alive && !me.alive ? deadSnaps + 1 : 0;
+      if (deadSnaps > 20) { player.spawn({ pos: { x, y, z }, yaw, primary: me.primary }); $('banner').textContent = ''; deadSnaps = 0; }
+      continue;
+    }
     const r = game.others.get(id);
     if (!r) continue;
     r.target.set(x, y, z);

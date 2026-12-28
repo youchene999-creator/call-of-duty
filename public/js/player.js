@@ -25,6 +25,8 @@ export function spawn(m) {
   me.primary = me.weapon = m.primary;
   me.ammo = { [m.primary]: WEAPONS[m.primary].mag, pistol: WEAPONS.pistol.mag };
   me.reloadUntil = 0; me.nades = 2;
+  mouse.down = mouse.right = false;
+  delete keys.KeyC;
 }
 
 export function look(dx, dy) {
