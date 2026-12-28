@@ -30,8 +30,7 @@ const LEVELS = {
   'very ultra': { res: 2, tex: 1024, shadow: 4096, fog: true, pbr: true },
   ['very '.repeat(10) + 'ultra']: { res: 2.5, sharp: true, tex: 2048, shadow: 8192, edges: true, fog: true, pbr: true },
 };
-let quality = matchMedia('(pointer: coarse)').matches ? 'low' : 'high';
-try { const q = localStorage.getItem('gfx'); if (LEVELS[q]) quality = q; } catch {}
+let quality = 'medium'; // كل لاعب يدخل يبدا بـ medium
 
 function noise(size, rx, ry) {
   const c = document.createElement('canvas');
