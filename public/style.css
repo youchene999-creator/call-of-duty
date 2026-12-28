@@ -53,3 +53,12 @@ button:active { transform: scale(.95); }
 .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .panel > *, .grid > * { min-width: 0; }
 .panel select, .panel input { width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
+
+/* تحديث الواجهة */
+.card, .panel > .grid, #lobby, #paused { transition: border-color .2s, transform .2s; }
+.card:hover, #lobby:hover { border-color: #22d3ee; transform: translateY(-2px); }
+.card h2 { color: #67e8f9; font-size: 1.15rem; border-bottom: 1px solid #22d3ee33; padding-bottom: 6px; }
+h1 { letter-spacing: 1px; background: linear-gradient(90deg, #22d3ee, #fff, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+select, input { border-radius: 10px !important; }
+button:hover { filter: brightness(1.15); }
+.room { border: 1px solid #a78bfa44; border-radius: 12px; margin-bottom: 6px; }
