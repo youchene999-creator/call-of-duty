@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { SKINS, CAMOS, TEAM_COLORS } from '/shared/config.js';
 
+const LITE = new URLSearchParams(location.search).has('lite');
 const mat = color => new THREE.MeshLambertMaterial({ color });
 const box = (w, h, d, material, x = 0, y = 0, z = 0) => {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
@@ -36,6 +37,11 @@ export function gunModel(weapon, camo) {
   g.add(box(0.05, 0.15, 0.07, dark, 0, -0.11, -0.06));
   if (weapon !== 'pistol') g.add(box(0.05, 0.18, 0.09, m, 0, -0.13, -len * 0.55), box(0.06, 0.1, 0.18, m, 0, -0.03, 0.09));
   if (weapon === 'sniper') g.add(box(0.06, 0.06, 0.26, dark, 0, 0.1, -len / 2));
+  if (!LITE) {
+    g.add(box(0.02, 0.05, 0.02, dark, 0, 0.08, -len * 0.9)); // المنظار الأمامي
+    g.add(box(0.075, 0.03, len * 0.5, dark, 0, 0.07, -len * 0.4)); // السكة
+    if (weapon !== 'pistol') g.add(box(0.04, 0.04, 0.1, dark, 0, 0.02, -len * 1.45)); // الفوهة
+  }
   return g;
 }
 
@@ -63,6 +69,16 @@ export function soldier(info, teamMode, friendly) {
   body.add(box(0.62, 0.14, 0.34, mat(accent), 0, 1.25)); // شارة الفريق
   body.add(box(0.32, 0.3, 0.32, mat('#d6a37c'), 0, 1.6), box(0.38, 0.14, 0.38, torso, 0, 1.77));
   body.add(box(0.14, 0.5, 0.14, torso, -0.38, 1.15), box(0.14, 0.5, 0.14, torso, 0.38, 1.15));
+  // تفاصيل الجندي (ما تبانش في النسخة الخفيفة)
+  if (!LITE) {
+    const dark = mat('#1c1c1c'), vest = mat(new THREE.Color(skin.legs).multiplyScalar(0.6));
+    for (const x of [-0.14, 0.14]) body.add(box(0.24, 0.16, 0.34, dark, x, 0.08, -0.03), box(0.24, 0.09, 0.28, dark, x, 0.42)); // الصباط والركبة
+    for (const x of [-0.38, 0.38]) body.add(box(0.15, 0.13, 0.15, dark, x, 0.84), box(0.2, 0.14, 0.22, vest, x, 1.4)); // اليدين والكتف
+    body.add(box(0.5, 0.38, 0.06, vest, 0, 1.03, -0.19), box(0.62, 0.09, 0.34, dark, 0, 0.79)); // الدرع والحزام
+    for (const x of [-0.14, 0, 0.14]) body.add(box(0.11, 0.13, 0.06, dark, x, 0.93, -0.23)); // الجيوب
+    body.add(box(0.42, 0.45, 0.18, vest, 0, 1.13, 0.25)); // الساك
+    body.add(box(0.26, 0.07, 0.02, mat('#38bdf8'), 0, 1.63, -0.17), box(0.4, 0.05, 0.44, torso, 0, 1.71, -0.02)); // النظارات والخوذة
+  }
   const gun = gunModel(info.primary, info.camo);
   gun.position.set(0.24, 1.2, -0.15);
   body.add(gun);

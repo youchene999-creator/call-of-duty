@@ -10,6 +10,7 @@ import * as audio from './audio.js';
 import * as player from './player.js';
 import * as touch from './touch.js';
 import './settings.js';
+import * as fx from './fx.js';
 import { profile, save } from './profile.js';
 
 const { $ } = hud;
@@ -174,6 +175,7 @@ net.on('kill', m => {
   hud.feed([[a?.name, color(a)], [`[${how}${m.head ? ' · رأس' : ''}]`, '#aaa'], [v?.name, color(v)]]);
   if (m.killer === game.id && m.victim !== game.id) {
     profile.kills++; profile.xp += m.head ? 125 : 100; save();
+    fx.onKill(m.streak, m.head);
     if (m.streak >= 3) hud.feed([[`سلسلة ${m.streak} قتلات!`, '#f59e0b']]);
   }
   if (m.victim === game.id) {

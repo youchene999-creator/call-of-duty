@@ -52,6 +52,10 @@ const words = [
   ['أزرق','Bleu','Blue'],['أحمر','Rouge','Red'],['الهدف','objectif','goal'],['المتصدر','Meneur','Leader'],['أنت','Vous','You'],['اللاعب','Joueur','Player'],['قنبلة','Grenade','Grenade'],
   ['تيري','Tirer','Fire'],['نيشي','Viser','Aim'],['نقز','Saut','Jump'],['اهبط','Bas','Duck'],['عمر','Recharger','Reload'],['سلاح','Arme','Gun'],['جندي','Soldat','Soldier'],
   ['صقر','Faucon','Falcon'],['ذئب','Loup','Wolf'],['فهد','Guépard','Cheetah'],['نمر','Tigre','Tiger'],['أسد','Lion','Lion'],['عقاب','Aigle','Eagle'],['ثعلب','Renard','Fox'],['دب','Ours','Bear'],['بوت','Bot','Bot'],['غرفة','Salle','Room'],
+  ['الذهبي','Doré','Golden'],['النينجا','Ninja','Ninja'],['الشرطة','Police','Police'],['الخضرا','Les Verts','The Greens'],['البركان','Volcan','Volcano'],['الوردي','Rose','Pink'],['الشبح','Fantôme','Ghost'],['الملكي','Royal','Royal'],
+  ['أحمر ناري','Rouge feu','Fire red'],['البحر','Océan','Ocean'],['السام','Toxique','Toxic'],['الغروب','Coucher de soleil','Sunset'],['المجرة','Galaxie','Galaxy'],['أبيض','Blanc','White'],['القلعة','Forteresse','Fortress'],
+  ['المهمة اليومية','Mission du jour','Daily mission'],['كملتها! ارجع غدوة','Terminée ! Revenez demain','Done! Come back tomorrow'],['اقتل','Éliminez','Kill'],['لون النيشان','Couleur du viseur','Crosshair color'],['أخضر','Vert','Green'],['أصفر','Jaune','Yellow'],['سماوي','Cyan','Cyan'],
+  ['دوبل!','Doublé !','Double!'],['تريبل!','Triplé !','Triple!'],['ما يتحبسش!','Inarrêtable !','Unstoppable!'],['أسطورة!','Légende !','Legendary!'],['في الراس!','En pleine tête !','Headshot!'],['المهمة كملت!','Mission accomplie !','Mission complete!'],
 ];
 const langs = [['0', 'الدارجة'], ['1', 'Français'], ['2', 'English']];
 let lang = +read('lang', '0');
