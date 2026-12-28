@@ -187,6 +187,11 @@ export class Room {
     if (attacker.bot && !victim.bot) amount *= { easy: 0.3, medium: 0.45, hard: 0.7, expert: 1 }[this.botLevel] ?? 0.45;
     victim.hp -= amount;
     victim.lastHit = now();
+    // مكافأة القتل: صحة، وقنبلة كل 3 قتلات
+    if (victim.hp <= 0 && attacker !== victim && attacker.alive) {
+      attacker.hp = Math.min(100, attacker.hp + 30);
+      if (((attacker.streak || 0) + 1) % 3 === 0) attacker.nadeCount = Math.min(4, attacker.nadeCount + 1);
+    }
     if (victim.bot) victim.bot.target = attacker.id;
     if (attacker !== victim) this.send(attacker, { t: 'hitmark', head, kill: victim.hp <= 0 });
     this.send(victim, { t: 'hurt', from: [attacker.pos.x, attacker.pos.z] });
