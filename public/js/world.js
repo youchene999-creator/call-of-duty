@@ -170,6 +170,7 @@ export function stepEffects(dt) {
 const label = document.createElement('label');
 label.textContent = 'جودة الرسوم ';
 const select = document.createElement('select');
+select.autocomplete = 'off'; // المتصفح ما يرجعش الاختيار القديم
 for (const name in LEVELS) select.add(new Option(name, name, false, name === quality));
 label.append(select);
 document.getElementById('sens').closest('label').after(label);
