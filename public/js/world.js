@@ -30,7 +30,7 @@ const LEVELS = {
   'very ultra': { res: 2, tex: 1024, shadow: 4096, fog: true, pbr: true },
   ['very '.repeat(10) + 'ultra']: { res: 2.5, sharp: true, tex: 2048, shadow: 8192, edges: true, fog: true, pbr: true },
 };
-let quality = new URLSearchParams(location.search).has('lite') ? 'very very very very low' : 'medium'; // كل لاعب يدخل يبدا بـ medium
+let quality = new URLSearchParams(location.search).has('lite') ? 'very low' : 'medium'; // كل لاعب يدخل يبدا بـ medium
 
 function noise(size, rx, ry) {
   const c = document.createElement('canvas');
@@ -55,7 +55,7 @@ function noise(size, rx, ry) {
 function material(color, rx, ry) {
   const q = LEVELS[quality];
   const opts = { color, map: q.tex ? noise(q.tex, rx, ry) : null };
-  if (q.flat) return new THREE.MeshBasicMaterial(opts);
+  if (q.flat || (quality === 'very low' && new URLSearchParams(location.search).has('lite'))) return new THREE.MeshBasicMaterial(opts);
   return q.pbr ? new THREE.MeshStandardMaterial({ ...opts, roughness: 0.8, metalness: 0.1 }) : new THREE.MeshLambertMaterial(opts);
 }
 
@@ -171,7 +171,8 @@ const label = document.createElement('label');
 label.textContent = 'جودة الرسوم ';
 const select = document.createElement('select');
 select.autocomplete = 'off'; // المتصفح ما يرجعش الاختيار القديم
-for (const name in LEVELS) select.add(new Option(name, name, false, name === quality));
+const LITE_LEVELS = ['very low', 'low', 'medium', 'high', 'very high', 'ultra', 'very ultra'];
+for (const name of new URLSearchParams(location.search).has('lite') ? LITE_LEVELS : Object.keys(LEVELS)) select.add(new Option(name, name, false, name === quality));
 label.append(select);
 document.getElementById('sens').closest('label').after(label);
 select.onchange = () => {
