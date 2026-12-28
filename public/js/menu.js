@@ -34,6 +34,7 @@ cam.position.set(0, 1.25, 4.2);
 cam.lookAt(0, 1, 0);
 
 function preview() {
+  if (new URLSearchParams(location.search).has('lite')) return;
   renderer ||= new THREE.WebGLRenderer({ canvas: $('preview'), antialias: true, alpha: true });
   if (model) scene.remove(model);
   model = soldier({ ...profile, team: 0 }, false, false);

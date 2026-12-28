@@ -14,9 +14,9 @@ function select(title, options, value, change) {
   card.append(label);
 }
 
-const heights = [['0', 'حسب الجودة'], ['1080', '1920×1080'], ['900', '1600×900'], ['768', '1366×768'], ['720', '1280×720'], ['576', '1024×576'], ['480', '854×480'], ['382', '680×382']];
+const heights = [['0', 'حسب الجودة'], ['1080', '1920×1080'], ['900', '1600×900'], ['768', '1366×768'], ['720', '1280×720'], ['576', '1024×576'], ['480', '854×480'], ['382', '680×382'], ['270', '480×270'], ['180', '320×180']];
 const key = LITE ? 'height-lite' : 'height';
-select('دقة الشاشة', heights, read(key, LITE ? '480' : '0'), v => { write(key, v); dispatchEvent(new Event('resize')); });
+select('دقة الشاشة', heights, read(key, LITE ? '382' : '0'), v => { write(key, v); dispatchEvent(new Event('resize')); });
 
 const fps = make('div');
 fps.style.cssText = 'position:fixed;bottom:4px;left:50%;transform:translateX(-50%);z-index:20;font:bold 13px monospace;color:#4ade80;background:#000a;padding:2px 8px;border-radius:4px;pointer-events:none;direction:ltr';
@@ -55,7 +55,7 @@ select('اللغة', langs, String(lang), v => { lang = +v; write('lang', v); tr
 card.append(make('a', { href: LITE ? '/' : '/?lite', textContent: LITE ? 'النسخة العادية' : 'النسخة الخفيفة (بلا لاڨ)', style: 'display:block;margin-top:10px;color:#67e8f9' }));
 document.querySelector('.panel .help').before(card);
 if (LITE) {
-  document.head.append(make('style', { textContent: '#menu{background:#0b0e13!important}.card,.panel>.grid,#lobby,#paused{box-shadow:none}h1{text-shadow:none}#preview,#hud,#top{text-shadow:none}#preview{display:none}' }));
+  document.head.append(make('style', { textContent: '#menu{background:#0b0e13!important}.card,.panel>.grid,#lobby,#paused{box-shadow:none}h1{text-shadow:none}#preview,#hud,#top{text-shadow:none}#preview{display:none}#game{image-rendering:pixelated}#hurt{box-shadow:none!important;border:6px solid #c00}#hud,#hud *,#top{text-shadow:none!important}#touch button,#radar,#feed div{background:#111!important}' }));
   document.getElementById('bots').value = 1;
 }
 new MutationObserver(translate).observe(document.getElementById('menu'), { childList: true, subtree: true });

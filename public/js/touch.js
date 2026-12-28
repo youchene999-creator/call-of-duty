@@ -2,7 +2,7 @@
 import * as player from './player.js';
 import * as audio from './audio.js';
 
-export const isTouch = matchMedia('(pointer: coarse)').matches;
+export const isTouch = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches;
 const { keys, mouse, me } = player;
 
 const css = document.createElement('style');
