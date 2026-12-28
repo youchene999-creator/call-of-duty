@@ -48,3 +48,8 @@ button:active { transform: scale(.95); }
 #preview { border: 1px solid #a78bfa66; border-radius: 16px; margin: 0; }
 .card h2 { margin: 0 0 6px; }
 .card input { width: 100%; margin-top: 6px; }
+
+/* القوائم ما تتمددش بسبب الخيارات الطويلة */
+.grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.panel > *, .grid > * { min-width: 0; }
+.panel select, .panel input { width: 100%; min-width: 0; max-width: 100%; text-overflow: ellipsis; }
