@@ -5,7 +5,7 @@ import { bounds } from '/shared/physics.js';
 
 export const scene = new THREE.Scene();
 export const camera = new THREE.PerspectiveCamera(75, 1, 0.05, 300);
-export const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('game'), antialias: true });
+export const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('game'), antialias: !new URLSearchParams(location.search).has('lite') });
 camera.rotation.order = 'YXZ';
 scene.add(camera);
 scene.add(new THREE.HemisphereLight('#ffffff', '#444455', 1.8));
@@ -30,7 +30,7 @@ const LEVELS = {
   'very ultra': { res: 2, tex: 1024, shadow: 4096, fog: true, pbr: true },
   ['very '.repeat(10) + 'ultra']: { res: 2.5, sharp: true, tex: 2048, shadow: 8192, edges: true, fog: true, pbr: true },
 };
-let quality = 'medium'; // كل لاعب يدخل يبدا بـ medium
+let quality = new URLSearchParams(location.search).has('lite') ? 'very very low' : 'medium'; // كل لاعب يدخل يبدا بـ medium
 
 function noise(size, rx, ry) {
   const c = document.createElement('canvas');
@@ -62,6 +62,10 @@ function material(color, rx, ry) {
 function resize() {
   if (LEVELS[quality].sharp) renderer.setPixelRatio(LEVELS[quality].res);
   else renderer.setPixelRatio(Math.min(devicePixelRatio * Math.min(1, LEVELS[quality].res), LEVELS[quality].res));
+  // دقة الشاشة المختارة في الإعدادات
+  let height = 0;
+  try { height = +(localStorage.getItem(new URLSearchParams(location.search).has('lite') ? 'height-lite' : 'height') ?? (new URLSearchParams(location.search).has('lite') ? 480 : 0)); } catch {}
+  if (height) renderer.setPixelRatio(Math.min(2, height / innerHeight));
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();

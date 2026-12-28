@@ -42,7 +42,7 @@ function preview() {
 export function spin(t) {
   if (!model || $('menu').hidden) return;
   model.rotation.y = t * 0.8;
-  renderer.render(scene, cam);
+  if (!new URLSearchParams(location.search).has('lite')) renderer.render(scene, cam);
 }
 
 export const loadout = () => ({ name: profile.name, primary: profile.primary, skin: profile.skin, camo: profile.camo });

@@ -9,6 +9,7 @@ import * as menu from './menu.js';
 import * as audio from './audio.js';
 import * as player from './player.js';
 import * as touch from './touch.js';
+import './settings.js';
 import { profile, save } from './profile.js';
 
 const { $ } = hud;
