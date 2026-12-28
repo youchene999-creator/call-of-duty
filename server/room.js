@@ -183,6 +183,8 @@ export class Room {
 
   damage(victim, attacker, amount, weapon, head = false) {
     if (!victim.alive || this.over || now() < victim.safeUntil) return;
+    // ضرر البوتات ناقص حسب المستوى
+    if (attacker.bot && !victim.bot) amount *= { easy: 0.3, medium: 0.45, hard: 0.7, expert: 1 }[this.botLevel] ?? 0.45;
     victim.hp -= amount;
     victim.lastHit = now();
     if (victim.bot) victim.bot.target = attacker.id;

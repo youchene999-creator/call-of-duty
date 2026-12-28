@@ -6,8 +6,8 @@ const eyeOf = p => [p.pos.x, p.pos.y + (p.crouch ? 1.05 : 1.62), p.pos.z];
 
 // صعوبة البوتات: رد الفعل، عدم الدقة، التوقف بين الطلقات، السرعة، مدى الرؤية
 const LEVELS = {
-  easy: { react: 1.1, spread: 0.22, pause: 0.7, speed: 0.8, range: 25 },
-  medium: { react: 0.55, spread: 0.11, pause: 0.2, speed: 1, range: 35 },
+  easy: { react: 1.6, spread: 0.32, pause: 1.2, speed: 0.65, range: 18 },
+  medium: { react: 0.9, spread: 0.18, pause: 0.5, speed: 0.85, range: 28 },
   hard: { react: 0.3, spread: 0.06, pause: 0.1, speed: 1.15, range: 45 },
   expert: { react: 0.15, spread: 0.025, pause: 0, speed: 1.3, range: 60 },
 };
